@@ -25,7 +25,7 @@ jobs:
       - id: servo
         uses: ./
         with:
-          task: "RUN<<echo changed >> README.md; echo n > new.txt; chmod +x new.txt; echo 'Hi @brandonburrus, see #1 and ![x](https://getservo.dev/x.png) <b>bold</b>'>>"
+          task: "RUN<<echo changed | tee -a README.md; echo n > new.txt; chmod +x new.txt; echo 'Hi @brandonburrus, see #1 and ![x](https://getservo.dev/x.png) <b>bold</b>'>>"
           model: fake/m
           config: ${{ env.CONFIG }}
           permissions: all
@@ -73,7 +73,7 @@ jobs:
       - run: python3 model-for-the-trial.py 8199 &
       - uses: ./
         with:
-          task: "RUN<<echo changed >> README.md>>"
+          task: "RUN<<echo changed | tee -a README.md>>"
           model: fake/m
           config: ${{ env.CONFIG }}
           permissions: all
