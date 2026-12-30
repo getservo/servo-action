@@ -168,7 +168,10 @@ def base_branch(github: GitHub, happened: dict[str, Any], verdict: Verdict) -> s
 
 def branch_name() -> str:
     """The branch of a pull request, which the workflow or the run names."""
-    name = value_of("branch") or f"servo/{os.environ['GITHUB_RUN_ID']}"
+    attempt = os.environ["GITHUB_RUN_ATTEMPT"]
+    # A run that is started again must not meet the branch of its first try.
+    again = "" if attempt == "1" else f"-{attempt}"
+    name = value_of("branch") or f"servo/{os.environ['GITHUB_RUN_ID']}{again}"
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,199}", name) or ".." in name or "//" in name:
         raise ActionError(f"branch: {name!r} is not a name this can use")
     if name.endswith(("/", ".", ".lock")):
