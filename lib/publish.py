@@ -257,7 +257,9 @@ def open_pull(
             )
         elif problem.status == 403:
             hint = ". The job needs pull-requests: write"
-        raise ActionError(f"{problem}{hint}. The changes are on the branch {branch}") from problem
+        raise ActionError(
+            f"{str(problem).rstrip('.')}{hint}. The changes are on the branch {branch}"
+        ) from problem
     return str(pull["html_url"])
 
 

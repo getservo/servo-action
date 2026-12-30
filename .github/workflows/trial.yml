@@ -8,7 +8,8 @@ on:
 permissions:
   contents: read
 env:
-  CONFIG: '{"providers":{"fake":{"base_url":"http://127.0.0.1:8199/v1","models":{"m":{"pricing":{"input_per_mtok":1,"output_per_mtok":1}}}}}}'
+  KEY_OF_TRIAL: x
+  CONFIG: '{"providers":{"fake":{"base_url":"http://127.0.0.1:8199/v1","api_key_env":"KEY_OF_TRIAL","models":{"m":{"pricing":{"input_per_mtok":1,"output_per_mtok":1}}}}}}'
 jobs:
   servo:
     runs-on: ubuntu-latest
