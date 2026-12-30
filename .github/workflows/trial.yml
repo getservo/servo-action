@@ -45,7 +45,7 @@ jobs:
           artifact: ${{ needs.servo.outputs.artifact }}
           as: pull-request
           title: A trial
-          branch: trial-of-two-jobs
+          branch: trial-of-two-jobs-2
   comment:
     needs: servo
     if: github.event_name == 'issues'
